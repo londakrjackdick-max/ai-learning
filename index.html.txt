@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电影解说专属工作台</title>
+    <style>
+        :root {
+            --bg-color: #1e1e1e;
+            --sidebar-bg: #252526;
+            --text-main: #cccccc;
+            --accent: #007acc;
+        }
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+        /* 侧边栏样式 */
+        .sidebar {
+            width: 250px;
+            background-color: var(--sidebar-bg);
+            padding: 20px;
+            border-right: 1px solid #333;
+        }
+        .sidebar h2 { color: #fff; font-size: 1.2rem; margin-bottom: 20px; }
+        .tool-btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            background-color: #333;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: left;
+            transition: background 0.2s;
+        }
+        .tool-btn:hover { background-color: var(--accent); }
+        
+        /* 主工作区样式 */
+        .main-workspace {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+        .workspace-header { margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 10px;}
+        
+        /* AI 交互区 */
+        .chat-container {
+            flex: 1;
+            background-color: #2d2d30;
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        .chat-box { flex: 1; margin-bottom: 20px; border: 1px solid #444; padding: 10px; border-radius: 4px; overflow-y: auto;}
+        .input-area { display: flex; gap: 10px; }
+        .input-area textarea {
+            flex: 1;
+            background-color: #1e1e1e;
+            color: #fff;
+            border: 1px solid #555;
+            padding: 10px;
+            border-radius: 4px;
+            resize: none;
+            height: 60px;
+        }
+        .send-btn {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>🚀 剪辑师工具箱</h2>
+        <button class="tool-btn">📝 解说文案生成器</button>
+        <button class="tool-btn">🎙️ 配音/TTS 接口</button>
+        <button class="tool-btn">🎵 无版权音效库</button>
+        <button class="tool-btn">⏱️ PR 剪辑时间码记录</button>
+        <button class="tool-btn">⚙️ API 配置中心</button>
+    </div>
+
+    <div class="main-workspace">
+        <div class="workspace-header">
+            <h2>AI 解说剧本助手</h2>
+            <p>输入电影原名或剧情片段，AI 将按照解说逻辑重构文案。</p>
+        </div>
+        
+        <div class="chat-container">
+            <div class="chat-box" id="chat-box">
+                <p style="color: #888;">[系统提示]：导师 AI 已就绪，随时可以开始构思文案...</p>
+            </div>
+            
+            <div class="input-area">
+                <textarea id="user-input" placeholder="输入你想解说的电影名称，或者把一段原片剧情粘贴在这里..."></textarea>
+                <button class="send-btn" onclick="sendMessage()">发送</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 这里后续可以接入你配置好的 API Key
+        function sendMessage() {
+            const inputField = document.getElementById('user-input');
+            const chatBox = document.getElementById('chat-box');
+            const message = inputField.value.trim();
+            
+            if(message) {
+                // 显示用户消息
+                chatBox.innerHTML += `<p style="color: #fff;"><b>你:</b> ${message}</p>`;
+                inputField.value = '';
+                
+                // 模拟 AI 回复 (后续替换为真实 API 请求)
+                setTimeout(() => {
+                    chatBox.innerHTML += `<p style="color: #4CAF50;"><b>AI:</b> 收到。如果你要解说这部电影，建议开篇先抛出悬念... [这里将接入真实大模型返回的解说词]</p>`;
+                    chatBox.scrollTop = chatBox.scrollHeight;
+                }, 500);
+            }
+        }
+    </script>
+</body>
+</html>
